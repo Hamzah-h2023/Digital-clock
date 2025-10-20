@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>setInterval: Digital clock</title>
+    <style>
+        body{
+            font-family: Arial,  sans-serif;
+            text-align: center;
+            margin-top: 100px;
+            background: #f4f4f4;
+        }
+        #clock{
+            font-size: 50px;
+            font-weight: bold;
+            color: #333;
+            background: #06f526;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>🕒 Digital Cloc</h1>
+    <div id="clock">00:00:00</div>
+
+    <script>
+        function updateClock(){
+            let now = new Date();
+            //let h = now.getHours();
+            //const ampm = h <= 12 ? "PM" : "AM";
+            //h = h % 12 || 12;
+            let hours = String(now.getHours()).padStart(2, "0");
+            let minutes = String(now.getMinutes()).padStart(2, "0");
+            let seconds = String(now.getSeconds()).padStart(2, "0");
+
+            document.getElementById("clock").textContent = `${hours}:${minutes}:${seconds}`;
+            //document.getElementById("clock").textContent = `${ampm}:${minutes}:${seconds}:${h}`;
+        }
+            // تشغيل الساعة كل ثانية
+            setInterval(updateClock, 1000);
+
+            // استدعاء فوري أول مرة (عشان ما يستنى ثانية)
+            updateClock();
+
+            //new Date(): كائن التاريخ/الوقت الحالي.
+            //getHours()/getMinutes()/getSeconds(): تعطي أرقام الساعة/الدقيقة/الثانية (صيغة 24-ساعة)
+            //نحول كل قيمة إلى سلسلة نصية بـ String(...) ثم:
+            //padStart(2,"0"): يضمن دائمًا خانتين (مثلاً 7 تصبح "07").
+            //2 → الطول المطلوب للنص النهائي (عدد الخانات)
+            //"0" → الحرف الذي سيضاف في بداية النص إذا كان أقصر من الطول المطلوب
+            // مع padStart(2, "0")مثال 
+            //let num = String(7).padStart(2, "0");
+            //النتيجة: "07" → أصبح النص طوله 2، وتم إضافة "0" في البداية
+        
+    </script>
+    
+    
+</body>
+</html>
